@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Storyboard</title>
+</head>
+<body>
+
+<h1>Your Storyboard</h1>
+
+{% for scene in storyboard %}
+    <div style="margin-bottom: 30px;">
+        <img src="{{ scene.image }}" width="400"><br>
+        <p>{{ scene.text }}</p>
+    </div>
+{% endfor %}
+
+<a href="/">Go Back</a>
+
+</body>
+</html>

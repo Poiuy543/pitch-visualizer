@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pitch Visualizer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎬 Pitch Visualizer</h1>
+
+    <textarea id="textInput" placeholder="Enter your story..."></textarea>
+
+    <select id="style">
+        <option value="cinematic digital art">Cinematic</option>
+        <option value="photorealistic">Photorealistic</option>
+        <option value="cartoon illustration">Cartoon</option>
+    </select>
+
+    <button onclick="generateStoryboard()">Generate Storyboard</button>
+
+    <!-- Loader -->
+    <div id="loader" class="hidden">
+        <div class="spinner"></div>
+        <p>Generating your storyboard...</p>
+    </div>
+
+    <!-- Storyboard -->
+    <div id="storyboard"></div>
+</div>
+
+<script>
+async function generateStoryboard() {
+    const text = document.getElementById("textInput").value;
+    const style = document.getElementById("style").value;
+
+    const loader = document.getElementById("loader");
+    const storyboardDiv = document.getElementById("storyboard");
+
+    storyboardDiv.innerHTML = "";
+    loader.classList.remove("hidden");
+
+    const response = await fetch("/generate", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ text, style })
+    });
+
+    const data = await response.json();
+
+    loader.classList.add("hidden");
+
+    // Panel-by-panel animation
+    for (let i = 0; i < data.length; i++) {
+        await new Promise(r => setTimeout(r, 500));
+
+        const panel = document.createElement("div");
+        panel.className = "panel fade-in";
+
+        panel.innerHTML = `
+            <img src="${data[i].image}">
+            <p>${data[i].text}</p>
+        `;
+
+        storyboardDiv.appendChild(panel);
+    }
+}
+</script>
+
+</body>
+</html>
